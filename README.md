@@ -20,15 +20,27 @@ A local full-stack photo booth web app that starts with an animated sketchbook s
 
 ## 1. Backend Setup (`/backend`)
 
+**Windows (PowerShell):**
 ```powershell
 cd backend
-python -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env
 ```
 
-> **Note:** On macOS/Linux, activate the virtual environment with `source .venv/bin/activate` and use `cp .env.example .env`.
+> **Windows tips:**
+> - If `py` is not recognized, use `python -m venv .venv` instead.
+> - If PowerShell blocks `Activate.ps1` with an execution policy error, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then activate again.
+
+**macOS / Linux:**
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
 
 By default, `.env.example` sets `MOCK_MODE=true`. In mock mode, `POST /api/generate` waits 2 seconds and returns `backend/assets/sample.png` (or an auto-generated black-and-white Pillow caricature placeholder if `sample.png` is missing).
 
@@ -40,9 +52,16 @@ To use real AI caricature generation with Gemini:
 
 ### Run the Backend Server
 
+**Windows (PowerShell):**
 ```powershell
 cd backend
 .\.venv\Scripts\uvicorn main:app --reload --port 8000
+```
+
+**macOS / Linux:**
+```bash
+cd backend
+./.venv/bin/uvicorn main:app --reload --port 8000
 ```
 
 ---
