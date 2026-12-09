@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-base: #f9f3e6;
+    --paper-card: #fffdf8;
+    --ink-primary: #1a1816;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--paper-base);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Rich warm cream paper texture + subtle sketchbook dot-grid */
+.paper-grain {
+  background-color: #f8f1e3;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 253, 248, 0.9) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 88%, rgba(232, 215, 188, 0.55) 0%, transparent 60%),
+    radial-gradient(rgba(74, 61, 46, 0.13) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 24px 24px, 220px 220px;
+}
+
+/* Pure warm paper grain (without dot-grid) for drawing canvas surfaces */
+.paper-canvas-grain {
+  background-color: #fffdf7;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(255, 255, 255, 0.8) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Clean sketchbook framing border */
+.sketch-frame {
+  border: 2.5px solid #1e1b18;
+  box-shadow:
+    0 18px 42px -14px rgba(34, 24, 12, 0.2),
+    5px 5px 0px 0px #1e1b18;
+}
+
+.polaroid-card {
+  border: 2px solid #1e1b18;
+  box-shadow:
+    0 12px 26px -10px rgba(34, 24, 12, 0.18),
+    3px 4px 0px 0px rgba(30, 27, 24, 0.85);
+}
+
+.sketch-btn {
+  border: 2px solid #1e1b18;
+  box-shadow: 3px 3px 0px 0px #1e1b18;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+}
+
+.sketch-btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -2px);
+  box-shadow: 5px 5px 0px 0px #1e1b18;
+}
+
+.sketch-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #1e1b18;
+}
+
+/* 60fps Screensaver stroke-dashoffset self-drawing animations */
+@keyframes drawLoop {
+  0% {
+    stroke-dashoffset: var(--dash, 400);
+    opacity: 0.14;
+  }
+  18% {
+    opacity: 0.62;
+  }
+  52% {
+    stroke-dashoffset: 0;
+    opacity: 0.62;
+  }
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 0.48;
+  }
+  100% {
+    stroke-dashoffset: calc(var(--dash, 400) * -1);
+    opacity: 0.14;
+  }
+}
+
+.doodle-stroke {
+  stroke-dasharray: var(--dash, 400);
+  stroke-dashoffset: var(--dash, 400);
+  animation: drawLoop var(--dur, 7.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: stroke-dashoffset, opacity;
+}
+
+/* Pulsing hand-drawn SVG outline around Start Booth button */
+@keyframes pulseSketchRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.035, 1.07);
+    opacity: 0.9;
+  }
+}
+
+.sketch-pulse-ring {
+  transform-origin: center;
+  animation: pulseSketchRing 2.3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Pencil guideline draw loop for GENERATING state */
+@keyframes pencilSketch {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 0.25;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 0.68;
+  }
+  100% {
+    stroke-dashoffset: -600;
+    opacity: 0.25;
+  }
+}
+
+.pencil-guideline {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: pencilSketch 2.6s ease-in-out infinite;
+}

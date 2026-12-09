@@ -1,0 +1,16 @@
+# Dependencies & virtualenvs
+node_modules/
+frontend/dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+backend/.env
+frontend/.env.local
+frontend/.env
+.DS_Store
+Thumbs.db
+.vscode/
